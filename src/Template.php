@@ -124,7 +124,7 @@ final class Template
                     $expression->toString(),
                     \sprintf(
                         '__innmind_expression_%s__',
-                        \spl_object_hash($expression),
+                        \spl_object_id($expression),
                     ),
                 ),
             )
@@ -139,7 +139,7 @@ final class Template
                     ->map(static fn($regex) => $template->replace(
                         \sprintf(
                             '__innmind_expression_%s__',
-                            \spl_object_hash($expression),
+                            \spl_object_id($expression),
                         ),
                         $regex,
                     )),
